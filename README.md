@@ -2,9 +2,9 @@
 
 This project took waypoint navigation from Gazebo to a real TurtleBot3 Waffle Pi at Ruhr University Bochum. A C++ node sends four waypoints to Nav2 in a lab arena with three box obstacles.
 
-![TurtleBot3 driving between the boxes in the lab arena](docs/media/robot-preview.gif?v=25s)
+![TurtleBot3 driving between the boxes in the lab arena](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/50a89b70a12df80ccf90e3f0f1f9177c9b4b0742/docs/media/robot-preview.gif)
 
-[Download the 60-second demo (MP4)](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/main/docs/media/robot-demo.mp4?v=60s) · [Read the lab report (PDF)](docs/navigation-report.pdf)
+[Download the 60-second demo (MP4)](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/50a89b70a12df80ccf90e3f0f1f9177c9b4b0742/docs/media/robot-demo.mp4) · [Read the lab report (PDF)](docs/navigation-report.pdf)
 
 The preview shows the robot crossing the arena, circling the large box, and stopping near the floor markers. It plays at 1.5× speed and skips a stretch where the robot is mostly hidden. The 60-second demo is a continuous clip at the original speed.
 
