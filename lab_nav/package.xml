@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>lab_nav</name>
+  <version>0.1.0</version>
+  <description>Sequential Nav2 waypoints for a TurtleBot3 lab arena.</description>
+  <maintainer email="222726145+ahmed88ii@users.noreply.github.com">Ahmed Abdelkader</maintainer>
+  <license>All rights reserved</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
