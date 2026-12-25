@@ -1,0 +1,81 @@
+name: ROS 2 Humble check
+
+on:
+  push:
+    paths:
+      - 'lab_nav/**'
+      - '.github/workflows/ros-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    container: ros:humble-ros-base
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions ros-humble-nav2-msgs
+      - name: Build lab_nav
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --packages-select lab_nav
+      - name: Check waypoint order and retry against a mock Nav2 server
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/local_setup.bash
+          python3 - <<'PY'
+          import subprocess
+          import time
+
+          import rclpy
+          from nav2_msgs.action import NavigateToPose
+          from rclpy.action import ActionServer
+          from rclpy.node import Node
+
+          rclpy.init()
+          node = Node('mock_navigation_server')
+          received = []
+
+          def execute(goal):
+              pose = goal.request.pose
+              received.append((pose.header.frame_id, pose.pose.position.x, pose.pose.position.y))
+              if len(received) == 1:
+                  goal.abort()
+              else:
+                  goal.succeed()
+              return NavigateToPose.Result()
+
+          server = ActionServer(node, NavigateToPose, 'navigate_to_pose', execute)
+          command = [
+              'ros2', 'run', 'lab_nav', 'navigation_manager', '--ros-args',
+              '-p', 'waypoints:=[1.0, 2.0, 0.0, 3.0, 4.0, 1.0]',
+          ]
+          try:
+              with subprocess.Popen(command) as process:
+                  try:
+                      deadline = time.monotonic() + 45
+                      while process.poll() is None and time.monotonic() < deadline:
+                          rclpy.spin_once(node, timeout_sec=0.1)
+                      if process.poll() is None:
+                          raise TimeoutError('navigation_manager did not finish')
+                      if process.returncode:
+                          raise RuntimeError(f'navigation_manager exited with {process.returncode}')
+                  finally:
+                      if process.poll() is None:
+                          process.kill()
+              assert received == [('map', 1.0, 2.0), ('map', 1.0, 2.0), ('map', 3.0, 4.0)], received
+          finally:
+              server.destroy()
+              node.destroy_node()
+              rclpy.shutdown()
+          PY
