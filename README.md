@@ -4,9 +4,9 @@ This project took waypoint navigation from Gazebo to a real TurtleBot3 Waffle Pi
 
 ![TurtleBot3 driving between the boxes in the lab arena](docs/media/robot-preview.gif)
 
-[Download the full 40-second demo (MP4)](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/main/docs/media/robot-demo.mp4) · [Read the lab report (PDF)](docs/navigation-report.pdf)
+[Download the 60-second demo (MP4)](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/main/docs/media/robot-demo.mp4) · [Read the lab report (PDF)](docs/navigation-report.pdf)
 
-The preview shows 10 seconds from the lab recording. The full demo includes a cut while the robot is behind the large box.
+The preview shows the robot crossing the arena, circling the large box, and stopping near the floor markers. It plays at 1.5× speed and skips a stretch where the robot is mostly hidden. The 60-second demo is a continuous clip at the original speed.
 
 ## Navigation setup
 
