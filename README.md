@@ -37,6 +37,8 @@ See the [map comparison](docs/media/maps_v1_v2.png) and the [per-waypoint timing
 
 ## Gazebo simulation
 
+[Download the Gazebo navigation demo (MP4)](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/main/docs/media/gazebo-navigation.mp4)
+
 These frames are from the earlier Gazebo run. The blue overlay shows the simulated laser scan as the robot moves around the obstacles.
 
 | Gazebo at 00:23 | Gazebo at 00:46 |
