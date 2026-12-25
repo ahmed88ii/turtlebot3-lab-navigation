@@ -1,6 +1,6 @@
 # TurtleBot3 Lab Navigation
 
-Four waypoints, three obstacles, one TurtleBot3 Waffle Pi. This project took waypoint navigation from Gazebo to a real robot in a lab arena at Ruhr University Bochum. A small C++ node manages the waypoint sequence in ROS 2 Humble.
+This project took waypoint navigation from Gazebo to a real TurtleBot3 Waffle Pi at Ruhr University Bochum. A C++ node sends four waypoints to Nav2 in a lab arena with three box obstacles.
 
 [![TurtleBot3 driving between the boxes in the lab arena](docs/media/robot-demo.jpg)](docs/media/robot-demo.mp4)
 
@@ -34,6 +34,14 @@ Getting the initial heading right mattered. The arena walls are almost symmetric
 Waypoint 2 was the slowest leg in most runs. The [offline Dijkstra plot](docs/media/dijkstra_paths.png) shows its path passing between the large box and the wall through a gap about 0.68 m wide. The report discusses how inflation costs and the limited room to manoeuvre may account for the variation. Success was recorded from Nav2's action result. The final position error at the tape markers was not measured.
 
 See the [map comparison](docs/media/maps_v1_v2.png) and the [per-waypoint timing plot](docs/media/goal_times.png) for more detail.
+
+## Gazebo simulation
+
+These frames are from the earlier Gazebo run. The blue overlay shows the simulated laser scan as the robot moves around the obstacles.
+
+| Gazebo at 00:23 | Gazebo at 00:46 |
+| --- | --- |
+| ![Simulated laser scan from the right side of the arena](docs/media/gazebo-right.jpg) | ![Simulated laser scan from the left side of the arena](docs/media/gazebo-left.jpg) |
 
 ## Build and run
 
