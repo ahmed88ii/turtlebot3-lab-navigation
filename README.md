@@ -80,4 +80,4 @@ navigation_manager:
 - [`navigation_manager.cpp`](lab_nav/src/navigation_manager.cpp) sends each waypoint, logs distance feedback and retries an aborted waypoint once. A rejected or cancelled goal ends the sequence.
 - [`waypoints.cpp`](lab_nav/src/waypoints.cpp) holds the lab coordinates, validates route parameters and converts yaw to a quaternion.
 
-The published node was reimplemented from the waypoint behaviour and coordinates in the lab report. The reported results and media come from the original experiment. The reimplementation still needs a ROS 2 build and hardware run.
+The published node was reimplemented from the waypoint behaviour and coordinates in the lab report. The reported results and media come from the original experiment. The ROS 2 Humble build and the waypoint-order and retry test against a mock Nav2 action server [pass in CI](https://github.com/ahmed88ii/turtlebot3-lab-navigation/actions/workflows/ros-check.yml). A run of the published node on the physical TurtleBot3 is still pending.
