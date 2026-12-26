@@ -4,7 +4,7 @@ This project took waypoint navigation from Gazebo to a real TurtleBot3 Waffle Pi
 
 ## Physical robot demo
 
-https://github.com/user-attachments/assets/9032e7b4-1888-4d83-bede-50521f5d60dd
+https://github.com/user-attachments/assets/0f8535d0-9dc1-409e-9e52-2fc68e636797
 
 [Open the MP4 in this repository](docs/media/robot-demo.mp4) · [Download the MP4](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/main/docs/media/robot-demo.mp4) · [Read the lab report (PDF)](docs/navigation-report.pdf)
 
