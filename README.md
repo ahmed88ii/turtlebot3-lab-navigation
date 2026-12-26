@@ -4,11 +4,11 @@ This project took waypoint navigation from Gazebo to a real TurtleBot3 Waffle Pi
 
 ## Physical robot demo
 
-https://github.com/user-attachments/assets/0f8535d0-9dc1-409e-9e52-2fc68e636797
+https://github.com/user-attachments/assets/639dd07f-231c-44ad-b66f-a8d8d50fcf87
 
 [Open the MP4 in this repository](docs/media/robot-demo.mp4) · [Download the MP4](https://raw.githubusercontent.com/ahmed88ii/turtlebot3-lab-navigation/main/docs/media/robot-demo.mp4) · [Read the lab report (PDF)](docs/navigation-report.pdf)
 
-The 60-second lab clip is framed around the arena and plays at the original speed. On-screen labels identify the four waypoints. The robot reached Goal 2 behind the camera.
+The lab clip is framed around the arena. On-screen labels identify the four waypoints. The robot reached Goal 2 behind the camera, and the off-screen segment plays at 2× speed.
 
 ## Navigation setup
 
