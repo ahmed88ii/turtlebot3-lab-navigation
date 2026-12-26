@@ -15,16 +15,22 @@ class NavigationManager : public rclcpp::Node
 {
 public:
   NavigationManager();
-  bool run();
+  bool mission_completed() const;
 
 private:
   using NavigateToPose = nav2_msgs::action::NavigateToPose;
   using GoalHandle = rclcpp_action::ClientGoalHandle<NavigateToPose>;
 
-  rclcpp_action::ResultCode send_waypoint(const Waypoint & waypoint, std::size_t number);
+  void send_current_goal();
+  void handle_result(const GoalHandle::WrappedResult & result);
+  void handle_failure();
 
   std::vector<Waypoint> waypoints_;
   rclcpp_action::Client<NavigateToPose>::SharedPtr client_;
+  rclcpp::TimerBase::SharedPtr startup_timer_;
+  std::size_t current_goal_index_{0};
+  int retry_count_{0};
+  bool mission_completed_{false};
 };
 
 }  // namespace lab_nav

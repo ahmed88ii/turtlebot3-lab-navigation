@@ -9,6 +9,7 @@ find_package(rclcpp_action REQUIRED)
 
 add_executable(navigation_manager
   src/main.cpp
+  src/navigate_to_pose.cpp
   src/navigation_manager.cpp
   src/waypoints.cpp
 )

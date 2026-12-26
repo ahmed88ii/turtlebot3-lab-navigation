@@ -62,7 +62,7 @@ source install/setup.bash
 
 Bring up the robot drivers and Nav2 for your own map and robot configuration. For the Waffle Pi setup, see the [ROBOTIS navigation guide](https://emanual.robotis.com/docs/en/platform/turtlebot3/navigation/). In RViz, use **2D Pose Estimate** and check that the laser scan lines up with the map before starting the node.
 
-The saved lab map and full Nav2 parameter file are needed to repeat the original experiment. They are unavailable in this repository. The built-in coordinates use the lab map frame. For another map, replace them with a route checked against that map.
+The built-in coordinates are for the Gazebo map. Before running on hardware, pass an explicit route checked against the robot's loaded map. [`lab_waypoints.yaml`](lab_nav/config/lab_waypoints.yaml) records the four coordinates from the report. Repeating that run also requires the saved lab map and full Nav2 parameters.
 
 ```bash
 ros2 run lab_nav navigation_manager --ros-args --params-file /path/to/route.yaml
@@ -79,7 +79,8 @@ navigation_manager:
 ## Code
 
 - [`main.cpp`](lab_nav/src/main.cpp) starts the ROS 2 node and reports the mission exit status.
-- [`navigation_manager.cpp`](lab_nav/src/navigation_manager.cpp) sends each waypoint, logs distance feedback and retries an aborted waypoint once. A rejected or cancelled goal ends the sequence.
-- [`waypoints.cpp`](lab_nav/src/waypoints.cpp) holds the lab coordinates, validates route parameters and converts yaw to a quaternion.
+- [`navigation_manager.cpp`](lab_nav/src/navigation_manager.cpp) waits for Nav2 and handles mission progress. A rejected or aborted goal gets one retry. A cancelled goal ends the sequence.
+- [`navigate_to_pose.cpp`](lab_nav/src/navigate_to_pose.cpp) sends a goal to Nav2, logs distance feedback and returns the action result.
+- [`waypoints.cpp`](lab_nav/src/waypoints.cpp) holds the simulation defaults, validates route parameters and converts yaw to a quaternion.
 
-The published node was reimplemented from the waypoint behaviour and coordinates in the lab report. The reported results and media come from the original experiment. The ROS 2 Humble build and the waypoint-order and retry test against a mock Nav2 action server [pass in CI](https://github.com/ahmed88ii/turtlebot3-lab-navigation/actions/workflows/ros-check.yml). A run of the published node on the physical TurtleBot3 is still pending.
+[CI checks](https://github.com/ahmed88ii/turtlebot3-lab-navigation/actions/workflows/ros-check.yml) build this package on ROS 2 Humble and verify waypoint order and retry behaviour against a mock Nav2 action server. The video and lab results above document the physical TurtleBot3 runs.
